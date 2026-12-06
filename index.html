@@ -408,6 +408,7 @@ footer{padding-bottom:6rem!important}
 <main>
 <section id="experience">
       <h2>Experience</h2>
+      <div class="filters" id="exp-filters" role="group" aria-label="Filter experience by period"><button type="button" data-period="all" class="on">All</button><button type="button" data-period="now">Current role</button><button type="button" data-period="2026">2026</button><button type="button" data-period="2025">2025</button><button type="button" data-period="2024">2024</button><button type="button" data-period="2021-2023">2021 to 2023</button></div>
 
       <div class="employer" id="exp-drivr">
         <h3><a href="https://drivr.com" target="_blank" rel="noopener">DRIVR</a></h3>
@@ -786,6 +787,9 @@ DA["Fully automated onboarding flow in the operator portal"]="Fuldt automatisere
 DA["In progress"]="I gang";
 DA["Recruitment"]="Rekruttering";
 DA["Built with AI"]="Bygget med AI";
+DA["All"]="Alle";
+DA["Current role"]="Nuværende rolle";
+DA["2021 to 2023"]="2021 til 2023";
 DA["I am highly skilled with Claude Code"]="Jeg er meget dygtig til Claude Code";
 DA["and use it every day to take features from specification to production."]="og bruger det hver dag til at tage funktioner fra specifikation til produktion.";
 DA["Built the driver recruitment marketplace in the operator portal. Applicants are matched with fleet operators by area, contract and car type, with chat, an intro video in Danish, English, Turkish and Arabic, email and SMS reminders, and a hand-off to support. About 45 pull requests in five weeks, built with agentic AI development."]="Byggede rekrutteringsmarkedspladsen i vognmandsportalen. Ansøgere matches med vognmænd ud fra område, kontrakt og biltype, med chat, introvideo på dansk, engelsk, tyrkisk og arabisk, påmindelser på mail og SMS og overdragelse til support. Omkring 45 pull requests på fem uger, bygget med agentisk AI-udvikling.";
@@ -835,6 +839,29 @@ function setLang(l){
 document.getElementById("lang").addEventListener("click",()=>setLang(document.documentElement.lang==="da"?"en":"da"));
 let saved="en";try{saved=localStorage.getItem("lang")||"en"}catch(e){}
 if(saved==="da")setLang("da");
+</script>
+<script>
+(function(){
+  /* Experience period filter: a role is shown when its period overlaps the chosen years. */
+  const M={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  const ym=t=>{const m=t.trim().match(/^(\w{3}) (\d{4})$/);return m?+m[2]*12+M[m[1]]:Infinity};
+  const roles=[...document.querySelectorAll("#experience .timeline > li")].map(li=>{
+    const [a,b]=li.querySelector(".period").textContent.split(",");
+    return {li,from:ym(a),to:/present/i.test(b)?Infinity:ym(b)};
+  });
+  const btns=document.querySelectorAll("#exp-filters button");
+  function apply(k){
+    roles.forEach(r=>{
+      let show=true;
+      if(k==="now")show=r.li.classList.contains("now");
+      else if(k!=="all"){const [y1,y2]=k.split("-").map(Number);show=r.from<=(y2||y1)*12+11&&r.to>=y1*12}
+      r.li.hidden=!show;
+    });
+    document.querySelectorAll("#experience .employer").forEach(e=>e.hidden=!e.querySelector(".timeline > li:not([hidden])"));
+    btns.forEach(b=>{b.classList.toggle("on",b.dataset.period===k);b.setAttribute("aria-pressed",b.dataset.period===k)});
+  }
+  btns.forEach(b=>b.addEventListener("click",()=>apply(b.dataset.period)));
+})();
 </script>
 </body>
 </html>
