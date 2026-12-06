@@ -77,6 +77,7 @@ h4{font-size:1.05rem;font-weight:600;margin-bottom:.6rem}
 .projects + .group{margin-top:3rem}
 .project.wide h3{font-size:1.5rem}
 .hl{color:var(--accent);font-weight:700}
+.tag.ai{margin-left:.4rem;background:transparent;color:var(--muted);border:1px solid var(--line)}
 .project.full{grid-column:1 / -1}
 @media (max-width:1000px){.projects{grid-template-columns:repeat(2,1fr)}.project.wide{grid-column:span 2}}
 @media (max-width:640px){.projects{grid-template-columns:1fr}.project.wide,.project.full{grid-column:auto}}
@@ -389,13 +390,13 @@ footer{padding-bottom:6rem!important}
     <p class="print-only print-role">AI Engineer</p>
     <p class="print-only print-contact"><span>Phone</span>: +45 93 93 78 32 | sohrabmalek16@gmail.com | linkedin.com/in/sohrabmalek | <span>Based in the Nordics</span></p>
     <p class="typed">My name is Sohrab and I work as <b id="typed"></b><span class="caret"></span></p>
-    <p class="intro">I turn business needs into working systems. As AI Engineer at DRIVR, a fast growing Danish mobility tech company, I build AI into its products and operations and ship code to its production platforms, on top of the IT foundation and data platform I built there.</p>
+    <p class="intro">I turn business needs into working systems. As AI Engineer at DRIVR, a fast growing Danish mobility tech company, I build AI into its products and operations and ship code to its production platforms, on top of the IT foundation and data platform I built there. <b class="hl">I am highly skilled with Claude Code</b> <span>and use it every day to take features from specification to production.</span></p>
     <div class="cta">
       <button type="button" class="btn primary" data-contact>Get in touch</button>
     </div>
     <div class="stats">
       <div><b data-count="5" data-suffix="+">0</b><span>years in IT, data and automation</span></div>
-      <div><b data-count="16" data-suffix="+">0</b><span>delivered system projects</span></div>
+      <div><b data-count="20" data-suffix="+">0</b><span>delivered system projects</span></div>
       <div><b data-count="7">0</b><span>AI goals shipped in Sales</span></div>
       <div><b data-count="16">0</b><span>certificates</span></div>
     </div>
@@ -499,6 +500,26 @@ footer{padding-bottom:6rem!important}
           <span class="tag">Engineering</span>
           <h3>Operator and driver portal</h3>
           <p>Building features for the main web portal where fleet operators and drivers track earnings, statistics and find jobs, using agentic AI development with Claude Code from specification to release.</p>
+        </article>
+        <article data-cat="product" class="project wide">
+          <span class="tag">Recruitment</span><span class="tag ai">Built with AI</span>
+          <h3>JobBazar</h3>
+          <p>Built the driver recruitment marketplace in the operator portal. Applicants are matched with fleet operators by area, contract and car type, with chat, an intro video in Danish, English, Turkish and Arabic, email and SMS reminders, and a hand-off to support. About 45 pull requests in five weeks, built with agentic AI development.</p>
+        </article>
+        <article data-cat="product" class="project">
+          <span class="tag">Communication</span><span class="tag ai">Built with AI</span>
+          <h3>Inbox and Notification Center</h3>
+          <p>An inbox in the portal where drivers and fleet operators get messages from the company, with categories, images and swipe to archive. Staff create and send notifications by email too, and see who opened them.</p>
+        </article>
+        <article data-cat="product" class="project">
+          <span class="tag">Operations</span><span class="tag ai">Built with AI</span>
+          <h3>Fleet overview</h3>
+          <p>A fleet page where operators see their active cars and drivers, with search, insurance per car and an automatic alert to Finance, plus a help article and video.</p>
+        </article>
+        <article data-cat="product" class="project">
+          <span class="tag">Design</span><span class="tag ai">Built with AI</span>
+          <h3>Portal UI improvements</h3>
+          <p>Redesigned the portal in the same look as drivr.com, optimised for desktop and mobile, with new filters, swipe in JobBazar and changes based on user feedback.</p>
         </article>
         <article data-cat="automation" class="project wide">
           <span class="tag">AI</span>
@@ -763,6 +784,20 @@ DA["AI agent registers drivers with the national taxi data registry"]="AI-agent 
 DA["Loyalty program in the operator portal"]="Loyalitetsprogram i vognmandsportalen";
 DA["Fully automated onboarding flow in the operator portal"]="Fuldt automatiseret onboardingflow i vognmandsportalen";
 DA["In progress"]="I gang";
+DA["Recruitment"]="Rekruttering";
+DA["Built with AI"]="Bygget med AI";
+DA["I am highly skilled with Claude Code"]="Jeg er meget dygtig til Claude Code";
+DA["and use it every day to take features from specification to production."]="og bruger det hver dag til at tage funktioner fra specifikation til produktion.";
+DA["Built the driver recruitment marketplace in the operator portal. Applicants are matched with fleet operators by area, contract and car type, with chat, an intro video in Danish, English, Turkish and Arabic, email and SMS reminders, and a hand-off to support. About 45 pull requests in five weeks, built with agentic AI development."]="Byggede rekrutteringsmarkedspladsen i vognmandsportalen. Ansøgere matches med vognmænd ud fra område, kontrakt og biltype, med chat, introvideo på dansk, engelsk, tyrkisk og arabisk, påmindelser på mail og SMS og overdragelse til support. Omkring 45 pull requests på fem uger, bygget med agentisk AI-udvikling.";
+DA["Communication"]="Kommunikation";
+DA["Inbox and Notification Center"]="Indbakke og Notifikationscenter";
+DA["An inbox in the portal where drivers and fleet operators get messages from the company, with categories, images and swipe to archive. Staff create and send notifications by email too, and see who opened them."]="En indbakke i portalen, hvor chauffører og vognmænd får beskeder fra virksomheden, med kategorier, billeder og swipe for at arkivere. Medarbejdere opretter og udsender notifikationer, også på mail, og kan se, hvem der har åbnet dem.";
+DA["Operations"]="Drift";
+DA["Fleet overview"]="Flådeoverblik";
+DA["A fleet page where operators see their active cars and drivers, with search, insurance per car and an automatic alert to Finance, plus a help article and video."]="En flådeside, hvor vognmænd ser deres aktive biler og chauffører, med søgning, forsikring pr. bil og automatisk varsel til Finance, samt hjælpeartikel og video.";
+DA["Design"]="Design";
+DA["Portal UI improvements"]="UI-forbedringer i portalen";
+DA["Redesigned the portal in the same look as drivr.com, optimised for desktop and mobile, with new filters, swipe in JobBazar and changes based on user feedback."]="Redesignede portalen i samme udtryk som drivr.com, optimeret til desktop og mobil, med nye filtre, swipe i JobBazar og ændringer ud fra brugerfeedback.";
 (function(){
 const rail=document.querySelector(".rail"),nb=document.getElementById("nextbar"),cnt=document.getElementById("nb-cnt"),now=document.getElementById("nb-now"),mini=document.getElementById("nb-mini"),nx=document.getElementById("nb-next");
 const T={en:{next:"Next",top:"Back to top"},da:{next:"Næste",top:"Til toppen"}};
