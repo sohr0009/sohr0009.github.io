@@ -95,6 +95,11 @@ h4{font-size:1.05rem;font-weight:600;margin-bottom:.6rem}
 .win{display:flex;gap:1.1rem;align-items:center;padding:1.25rem 1.5rem;border-radius:var(--r);background:color-mix(in srgb,var(--accent) 10%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);margin-bottom:2rem}
 .win b{font-size:1.25rem;color:var(--accent)}
 .trophy{font-size:2.4rem;line-height:1}
+.win{display:flex;align-items:center;gap:.9rem;margin:0 0 1.5rem;padding:.9rem 1.2rem;border:1px solid var(--line);background:var(--card);font-weight:600}
+.win .trophy{font-size:1.8rem}
+.track li.wip{color:var(--muted)}
+.track li.wip::before{content:"…";background:transparent;border:1px dashed currentColor;color:var(--muted)}
+.track li.wip small{display:inline-block;margin-left:.35rem;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .track{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.75rem}
 .track ul{list-style:none}
 .track li{padding-left:1.8rem;position:relative;margin-bottom:.6rem}
@@ -578,7 +583,8 @@ footer{padding-bottom:6rem!important}
     </section>
 <section id="ai">
       <h2>AI transformation, Sales</h2>
-      <p class="lead">The company follows an AI implementation framework with short, medium and long term AI goals for each department. In Sales I implemented the full track below.</p>
+      <p class="lead">The company follows an AI implementation framework with short, medium and long term AI goals for each department. In Sales I delivered 7 of 10 goals, and 2 more are in progress.</p>
+      <p class="win"><span class="trophy" aria-hidden="true">🏆</span><span>Sales finished first in the company's AI adoption race across all departments.</span></p>
       <div class="framework">
         <div class="track">
           <div>
@@ -588,12 +594,13 @@ footer{padding-bottom:6rem!important}
               <li>Leads created automatically in CRM and operator portal</li>
               <li>Only qualified leads reach a human</li>
               <li>Vehicle inventory for car sales</li>
+              <li>AI agent registers drivers with the national taxi data registry</li>
             </ul>
           </div>
           <div>
             <h4>Onboarding</h4>
             <ul>
-              <li>Fully automated onboarding flow in the operator portal</li>
+              <li class="wip">Fully automated onboarding flow in the operator portal <small>In progress</small></li>
             </ul>
           </div>
           <div>
@@ -601,6 +608,7 @@ footer{padding-bottom:6rem!important}
             <ul>
               <li>Matching system between drivers and fleet operators</li>
               <li>Agentic motivation messaging driven by the data warehouse</li>
+              <li class="wip">Loyalty program in the operator portal <small>In progress</small></li>
             </ul>
           </div>
         </div>
@@ -751,6 +759,11 @@ DA["AI engineering"]="AI engineering";
 DA["LLM and agentic development"]="LLM og agentisk udvikling";
 DA["TypeScript and Next.js"]="TypeScript og Next.js";
 DA["AI in Sales"]="AI i salg";
+DA["The company follows an AI implementation framework with short, medium and long term AI goals for each department. In Sales I delivered 7 of 10 goals, and 2 more are in progress."]="Virksomheden følger et AI-implementeringsframework med AI-mål på kort, mellemlang og lang sigt for hver afdeling. I Salg leverede jeg 7 af 10 mål, og 2 mere er i gang.";
+DA["AI agent registers drivers with the national taxi data registry"]="AI-agent opretter chauffører i Taxi Datacentralen";
+DA["Loyalty program in the operator portal"]="Loyalitetsprogram i vognmandsportalen";
+DA["Fully automated onboarding flow in the operator portal"]="Fuldt automatiseret onboardingflow i vognmandsportalen";
+DA["In progress"]="I gang";
 (function(){
 const rail=document.querySelector(".rail"),nb=document.getElementById("nextbar"),cnt=document.getElementById("nb-cnt"),now=document.getElementById("nb-now"),mini=document.getElementById("nb-mini"),nx=document.getElementById("nb-next");
 const T={en:{next:"Next",top:"Back to top"},da:{next:"Næste",top:"Til toppen"}};
