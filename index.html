@@ -41,9 +41,9 @@ header a:hover,header a.active{color:var(--accent)}
 .btn.primary:hover{filter:brightness(1.08)}
 .btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:3.5rem;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.5rem;text-align:center}
 .stats > div{display:flex;flex-direction:column;align-items:center}
-@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stats > div:first-child{grid-column:1 / -1}}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 .stats b{display:block;font-size:2.75rem;line-height:1;color:var(--ink)}
 .stats span{color:var(--muted);font-size:.95rem}
 main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
@@ -265,6 +265,7 @@ dialog h3{font-size:1.6rem}
 .x{position:absolute;top:14px;right:16px;border:0;background:none;color:var(--muted);font-size:1.8rem;line-height:1;cursor:pointer}
 .x:hover{color:var(--ink)}
 .opts{display:grid;gap:.75rem}
+.export-cv{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin-top:1rem;border:0;cursor:pointer;font:inherit;font-weight:600}
 .opt{display:flex;gap:1rem;align-items:center;padding:1rem 1.25rem;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .2s}
 .opt span{display:flex;flex-direction:column;line-height:1.3}
 .opt small{color:var(--muted);font-size:.9rem}
@@ -427,12 +428,57 @@ footer{padding-bottom:6rem!important}
   main{padding:0}
   main section{margin:0 0 1.5rem}
   .reveal{opacity:1!important;transform:none!important}
-  .employer{padding:.8rem 0;grid-template-columns:150px 1fr}
-  .timeline > li{margin-bottom:.8rem;break-inside:avoid}
+  .employer{padding:.6rem 0;grid-template-columns:120px 1fr!important;gap:.4rem 1.2rem!important}
+  .employer > h3{font-size:13pt}
+  .employer > .meta{margin-top:0!important;font-size:8.5pt}
+  .employer > .timeline{grid-column:2!important;grid-row:1 / span 2!important}
+  .timeline{padding-left:1.1rem}
+  .timeline > li::before{left:calc(-1.1rem - 5px);width:10px;height:10px;top:.3rem}
+  .timeline h3{font-size:11pt}
+  .timeline .desc,.timeline ul{font-size:9.5pt}
+  .hero h1{display:none}
+  .print-name{font-size:24pt;font-weight:800;line-height:1.1;font-family:var(--fh,inherit)}
+  main section{margin:0 0 1rem!important}
+  h2{font-size:16pt!important;margin-bottom:.5rem!important}
+  .framework{padding:.8rem!important}
+  .win{padding:.5rem .8rem!important}
+  .group{break-after:avoid;font-size:12pt!important;margin:0 0 .5rem!important}
+  .projects + .group{margin-top:1rem!important}
+  .project h3{font-size:11pt!important;margin-top:.2rem}
+  .project p{font-size:9pt;margin-top:.25rem}
+  .project .tag{font-size:7pt;padding:.1rem .45rem}
+  .project{padding:.6rem .7rem!important}
+  h2{line-height:1.2!important}
+  .lead{margin-top:.3rem!important;font-size:10pt!important}
+  .badges .badge-card img{display:none}
+  .badges .badge-card{padding:.4rem .6rem!important}
+  .skills span{font-size:8pt!important;padding:.15rem .5rem!important}
+  .skills{gap:.3rem!important}
+  .langs{gap:.6rem!important}
+  .langcard{padding:.5rem .8rem!important}
+  .langcard .bar{display:none}
+  .langcard p{margin:.1rem 0 0!important}
+  h3.subhead{margin:.6rem 0 .4rem!important;font-size:10pt!important}
+  .subhead + .skills,.subhead + .langs{margin-bottom:.6rem!important}
+  .edu h4{break-after:avoid}
+  .edu{padding:.8rem!important}
+  footer{display:none}
+  .timeline > li{margin-bottom:.6rem;break-inside:avoid}
   .projects{grid-template-columns:repeat(2,1fr)!important;gap:.6rem}
   .project,.project.wide{grid-column:auto!important;padding:.8rem;break-inside:avoid;box-shadow:none}
   .project.full{grid-column:1 / -1!important}
   a{color:var(--ink);text-decoration:none}
+  .hero .stats{display:none}
+  .badges{grid-template-columns:repeat(3,1fr)!important;gap:.6rem}
+  .badges .badge-card{padding:.5rem;break-inside:avoid}
+  .badges .badge-text b{font-size:10.5pt}
+  .badges .verify{display:none}
+  .certs{grid-template-columns:repeat(2,1fr)!important}
+  .certs li{break-inside:avoid;padding:.4rem 0}
+  .semesters{grid-template-columns:repeat(2,1fr)!important;gap:.5rem 1.5rem}
+  .semesters li{break-inside:avoid;padding:.4rem 0 .4rem .7rem}
+  .timeline li.hl a{display:none}
+  h2{break-after:avoid}
 }
 </style>
 </head>
@@ -498,7 +544,7 @@ footer{padding-bottom:6rem!important}
     <div class="hero-text">
     <div class="chips"><span class="hello"><i></i>Ready for new challenges</span><span class="hello loc"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Based in Malmö/Copenhagen</span></span></div>
     <h1><span>Hello, welcome to my portfolio</span></h1>
-    <p class="print-only print-role">AI Engineer</p>
+    <p class="print-only print-name">Sohrab Malek</p><p class="print-only print-role">AI Engineer</p>
     <p class="print-only print-contact"><span>Phone</span>: +45 93 93 78 32 | sohrabmalek16@gmail.com | linkedin.com/in/sohrabmalek | <span>Based in the Nordics</span></p>
     <p class="typed">My name is Sohrab and I work as <b id="typed"></b><span class="caret"></span></p>
     <p class="intro">I turn business needs into working systems. As AI Engineer at DRIVR, a fast growing Danish mobility tech company, I build AI into its products and operations and ship code to its production platforms, on top of the IT foundation and data platform I built there. <b class="hl">I am highly skilled with Claude Code</b> <span>and use it every day to take features from specification to production.</span></p>
@@ -509,7 +555,6 @@ footer{padding-bottom:6rem!important}
       <div><b data-count="5" data-suffix="+">0</b><span>years in IT, data and automation</span></div>
       <div><b data-count="8">0</b><span>roles in 5 years</span></div>
       <div><b data-count="20" data-suffix="+">0</b><span>delivered system projects</span></div>
-      <div><b data-count="7">0</b><span>AI goals shipped in Sales</span></div>
       <div><b data-count="19">0</b><span>certificates and badges</span></div>
     </div>
     </div>
@@ -876,6 +921,7 @@ footer{padding-bottom:6rem!important}
       <span><b>LinkedIn</b><small>linkedin.com/in/sohrabmalek</small></span>
     </a>
   </div>
+  <button type="button" class="btn primary export-cv" data-export><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Export CV as PDF</span></button>
 </dialog>
 <script>
 document.getElementById("y").textContent=new Date().getFullYear();
@@ -928,6 +974,7 @@ DA["AI in Sales"]="AI i salg";
 DA["DRIVR follows an AI implementation framework with short, medium and long term AI goals for every department. As AI Engineer I turn those goals into systems in production. For Sales I have delivered 7 AI goals so far."]="DRIVR følger et AI-implementeringsframework med AI-mål på kort, mellemlang og lang sigt for hver afdeling. Som AI Engineer omsætter jeg målene til systemer i produktion. For Salg har jeg indtil nu leveret 7 AI-mål.";
 DA["AI transformation at DRIVR"]="AI-transformation hos DRIVR";
 DA["AI transformation"]="AI-transformation";
+DA["Export CV as PDF"]="Eksportér CV som PDF";
 DA["certificates and badges"]="certifikater og badges";
 DA["roles in 5 years"]="roller på 5 år";
 DA["During bachelor studies at KEA"]="Under bacheloruddannelsen på KEA";
@@ -1065,5 +1112,6 @@ if(saved==="da")setLang("da");
 </script>
 <script>(function(){const ls=[...document.querySelectorAll(".tn-links a")],box=document.querySelector(".tn-links"),ts=ls.map(a=>document.querySelector(a.getAttribute("href")));let cur=null,tick=0;function upd(){tick=0;const y=innerHeight*.4;let on=null;ts.forEach((t,i)=>{if(t&&!t.hidden&&t.getBoundingClientRect().top<=y)on=ls[i]});if(on===cur)return;cur=on;ls.forEach(a=>a.classList.toggle("on",a===on));if(on&&box.scrollWidth>box.clientWidth)box.scrollTo({left:on.offsetLeft-box.clientWidth/2+on.offsetWidth/2,behavior:"smooth"})}addEventListener("scroll",()=>{if(!tick)tick=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd()})();</script>
 <script>document.querySelectorAll(".cp-scroll").forEach(e=>{e.scrollLeft=e.scrollWidth})</script>
+<script>(function(){const b=document.querySelector("[data-export]"),d=document.getElementById("contact");if(!b)return;let t=document.title;b.addEventListener("click",()=>{d.close();const all=document.querySelector('#exp-filters [data-period="all"]');if(all&&!all.classList.contains("on"))all.click();t=document.title;document.title="Sohrab Malek - CV";setTimeout(()=>window.print(),150)});addEventListener("afterprint",()=>{document.title=t})})();</script>
 </body>
 </html>
